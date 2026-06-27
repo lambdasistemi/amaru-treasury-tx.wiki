@@ -1,5 +1,7 @@
 # Logbook — June 2026
 
+> **Week of Jun 8th** — The contingency disburse feature landed in full: multi-destination intent model, CLI, HTTP API, and Operate UI all merged by Tuesday, together with RDF-backed inspection and SPARQL lenses over unsigned transactions. The second half of the week pushed the frontend toward production: reactive debounced tx builds, stateless endpoints, browser-local IndexedDB pending-tx storage, and a full pending co-signing page with polish — completing the multi-signer workflow.
+
 ## Monday 8th
 
 ### Contingency multi-destination disburse (PV)
@@ -73,11 +75,15 @@
 - Merged [Pending: persist graph-effect so a selected entry's tx is inspectable #392][392]
 - Merged [Pending: Rebuild backfills graph-effect #394][394]
 
+> **Week of Jun 15th** — A consolidation week with CI housekeeping: the release token was migrated to a GitHub App. The swap re-rate feature was being designed in preparation for the build sprint starting Monday June 22nd.
+
 ## Sunday 21st
 
 ### CI App token (PV)
 
 - Opened [chore(ci): mint release token from CI App instead of deploy key #397][397]
+
+> **Week of Jun 22nd** — The swap re-rate capability was built end-to-end in four days: pure builder, budget estimator and split planner, CLI command, HTTP API, and Operate UI all shipped. On Thursday and Friday the full DevNet proof ran — a treasury SundaeSwap swap executed through the deployed stack on devnet for the first time, validating the complete swap lifecycle from intent to on-chain settlement.
 
 ## Monday 22nd
 

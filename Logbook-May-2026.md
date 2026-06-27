@@ -1,5 +1,7 @@
 # Logbook — May 2026
 
+> **Week of May 4th** — The repo launched from zero and reached a working CLI in a single week. Spec, scaffolding, core library types (UTxO selection, ledger parsing, tx builders), release pipeline with Homebrew and Linux artifacts, and the first three complete wizard implementations (swap, disburse, withdraw) all shipped. By Friday the withdraw wizard was aggregating wallet UTxOs as fuel and transaction reports were being emitted.
+
 ## Monday 4th
 
 ### Repo bootstrap + foundational types (PV)
@@ -75,6 +77,8 @@
 - Merged [report-render subcommand #75][75]
 - Merged [fix(swap-wizard): restore quote-derived pipe flow #76][76]
 
+> **Week of May 11th** — Focus shifted to hardening the CLI surface and DevNet validation. Darwin CI was repaired, builder failures normalized, and the disburse flow completed end-to-end. Validity horizon logic was tied to chain data, attach/witness/submit commands shipped, and treasury-inspect was introduced as an observability subcommand. Vault-backed witness support and contingency-disburse renaming clarified the operational vocabulary for real treasury use.
+
 ## Monday 11th
 
 ### Darwin CI + disburse fixes (PV)
@@ -145,6 +149,8 @@
 - Merged [DevNet disburse action and beneficiary receipt proof #155][155]
 - Merged [CLI: flatten devnet supercommand and add init intent encodings #162][162]
 - Opened [feat(cli): registry-init-wizard #165][165]
+
+> **Week of May 18th** — Bootstrap wizards for registry, stake-reward, and governance withdrawal initialization were built and validated end-to-end on DevNet. The transaction archive scaffold shipped alongside an operator Agent Skill, and by Thursday the full DevNet smoke test (bootstrap through disburse) was passing. The week extended into reorganize intent and real disbursement flows, setting up the mainnet push planned for the following week.
 
 ## Monday 18th
 
@@ -225,6 +231,8 @@
 - Merged [feat: drop dev-host brand + add disburse rationale form #279][279]
 - Merged [feat(280): typed buildReorganizeTx + HTTP #281][281]
 - Opened [fix(280): reorganize mode — drop 'add a co-signer' constraint #282][282]
+
+> **Week of May 25th** — The biggest week of May: the reorganize wizard went live on mainnet, real treasury disbursements executed (network compliance and CAG/Cyber Castellum), constitution Principle VIII (IPFS-anchored disbursement evidence) was ratified through three iterations, and the treasury-inspect dashboard shipped. The week closed with an HTTP API for all transaction types, a books management system, opt-env-conf configuration migration, and a full transaction audit history UI — an extraordinary run that took the tool from CLI to a web-deployed treasury operations platform.
 
 ## Monday 25th
 
