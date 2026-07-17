@@ -8,7 +8,7 @@
 
 - Opened [Optimize /pending: standalone browser-local co-signing manager #435][435] — self-contained /pending (register, unregister, retrieve, submit) over IndexedDB + /v1, independent of Operate (closes #434)
 
-> **Week of Jul 6th** — Multi-signer coordination and observability drove the week. Monday integrated the external cardano-multisig coordinator end-to-end: a multi-owner treasury roster, a typed /v1 coordinator client, and a devnet proof driving a treasury SundaeSwap swap through coordinator fee payment, owner witness collection, and submit — alongside per-PR app previews and query-string SPA routing. Tuesday hardened that flow into a CI job and fixed Darwin Homebrew tap-trust. Then production wedged for 10+ hours on a stuck LocalStateQuery: Wednesday shipped an emergency single-flight limiter timeout plus a full tracing/observability epic (shared severity vocabulary, generic provider instrumentation, verbosity controls), and Friday delivered the proper root-cause fix — pinning the released cardano-node-clients LSQ timeout-and-reconnect recovery.
+> **Week of Jul 6th** — Multi-signer coordination and observability drove the week. Monday integrated the external cardano-multisig coordinator end-to-end: a multi-owner treasury roster, a typed /v1 coordinator client, and a devnet proof driving a treasury SundaeSwap swap through coordinator fee payment, owner witness collection, and submit — alongside per-PR app previews and query-string SPA routing. Tuesday hardened that flow into a CI job and fixed Darwin Homebrew tap-trust. Then production wedged for 10+ hours on a stuck LocalStateQuery: Wednesday shipped an emergency single-flight limiter timeout plus a full tracing/observability epic (shared severity vocabulary, generic provider instrumentation, verbosity controls), and Friday delivered the proper root-cause fix — pinning the released cardano-node-clients LSQ timeout-and-reconnect recovery. Saturday followed up by chunking over-long rationale reference URIs into metadata-safe pieces and pinning the merged LSQ connection-loss recovery.
 
 ## Monday 6th
 
@@ -16,7 +16,7 @@
 
 - Merged [archive: network_compliance ADA↔USDM swap efff271a #432][432] — post-submission mainnet swap archive
 - Merged [archive: ops_and_use_cases ADA↔USDM swap 3f4eec70 #433][433] — post-submission mainnet swap archive
-- Opened [transactions: archive swaps 207038cf + 4fdd9cd0 #431][431] — archive of two Jul 3 mainnet USDM swaps (still open)
+- Merged [transactions: archive swaps 207038cf + 4fdd9cd0 #431][431] — archive of two Jul 3 mainnet USDM swaps (merged Jul 14)
 - Merged [Dashboard: query-string routing so the SPA works under a subpath #439][439] — ?page= route state so the dashboard works under any subpath (closes #438)
 - Merged [Per-PR app preview on dev.plutimus (Layer 1) #437][437] — every PR now publishes a clickable frontend SPA preview (closes #436)
 - Merged [Optimize /pending: standalone browser-local co-signing manager #435][435] — the /pending co-signing manager landed, fully self-contained (closes #434)
@@ -49,6 +49,34 @@
 
 - Merged [fix: integrate LocalStateQuery timeout recovery #465][465] — root-cause fix for the production hang: pin cardano-node-clients v0.1.4.0 LSQ timeout + connection-generation recovery, with the 60s API limiter kept as defense in depth (closes [#449][i449])
 
+## Saturday 11th
+
+### Rationale URI chunking + LSQ pin (PV)
+
+- Merged [fix(auxdata): chunk long rationale reference URIs #467][467] — split over-long rationale reference URIs into metadata-safe chunks so on-chain rationale links round-trip
+- Pinned the merged cardano-node-clients LSQ connection-loss recovery and refreshed the pinned dependency graph
+
+> **Week of Jul 13th** — Bookkeeping and a new export path. Early week cleaned up treasury records: the recurring Cyber Castellum disbursements for June and July were archived, the vendor's review cycle corrected to monthly, and the long-open Jul 3 USDM swap archive finally merged. Friday added a book-export CLI verb that emits a treasury book overlay, opening a reporting surface on top of the archived transaction history.
+
+## Monday 13th
+
+### Cyber Castellum disburse archive (PV)
+
+- Opened [docs(transactions): archive June+July 2026 Cyber Castellum disburses #469][469] — post-submission archive of the recurring Cyber Castellum disbursements
+
+## Tuesday 14th
+
+### Cyber Castellum fixes + swap archive merge (PV)
+
+- Merged [docs(transactions): archive June+July 2026 Cyber Castellum disburses #469][469] — recurring Cyber Castellum disbursement archive
+- Merged [fix(vendors): correct Cyber Castellum review_cycle to monthly #470][470] — correct the Cyber Castellum vendor review-cycle metadata to monthly
+
+## Friday 17th
+
+### book-export verb (PV)
+
+- Merged [feat: add book-export verb #473][473] — new CLI verb emitting a treasury book-export overlay (closes #472)
+
 [431]: https://github.com/lambdasistemi/amaru-treasury-tx/pull/431
 [432]: https://github.com/lambdasistemi/amaru-treasury-tx/pull/432
 [433]: https://github.com/lambdasistemi/amaru-treasury-tx/pull/433
@@ -68,6 +96,10 @@
 [463]: https://github.com/lambdasistemi/amaru-treasury-tx/pull/463
 [464]: https://github.com/lambdasistemi/amaru-treasury-tx/pull/464
 [465]: https://github.com/lambdasistemi/amaru-treasury-tx/pull/465
+[467]: https://github.com/lambdasistemi/amaru-treasury-tx/pull/467
+[469]: https://github.com/lambdasistemi/amaru-treasury-tx/pull/469
+[470]: https://github.com/lambdasistemi/amaru-treasury-tx/pull/470
+[473]: https://github.com/lambdasistemi/amaru-treasury-tx/pull/473
 [i440]: https://github.com/lambdasistemi/amaru-treasury-tx/issues/440
 [i449]: https://github.com/lambdasistemi/amaru-treasury-tx/issues/449
 [i451]: https://github.com/lambdasistemi/amaru-treasury-tx/issues/451
