@@ -56,7 +56,7 @@
 - Merged [fix(auxdata): chunk long rationale reference URIs #467][467] — split over-long rationale reference URIs into metadata-safe chunks so on-chain rationale links round-trip
 - Pinned the merged cardano-node-clients LSQ connection-loss recovery and refreshed the pinned dependency graph
 
-> **Week of Jul 13th** — Bookkeeping and a new export path. Early week cleaned up treasury records: the recurring Cyber Castellum disbursements for June and July were archived, the vendor's review cycle corrected to monthly, and the long-open Jul 3 USDM swap archive finally merged. Friday added a book-export CLI verb that emits a treasury book overlay, opening a reporting surface on top of the archived transaction history.
+> **Week of Jul 13th** — Bookkeeping and a new export path that shipped end-to-end. Early week cleaned up treasury records: the recurring Cyber Castellum disbursements for June and July were archived, the vendor's review cycle corrected to monthly, and the long-open Jul 3 USDM swap archive finally merged. Friday added a book-export CLI verb that renders the treasury journal metadata as a cardano-swiss-knife-importable overlay book (owners, addresses, script hashes). Over the weekend that path went live: the canonical treasury book was published as a deterministically generated, drift-checked repo asset at a stable GitHub Pages URL, and co-signers were pointed at both the published book and the Cardano Swiss Knife inspector from the CLI (report-render, witness, coordinate, book-export) and the web UI.
 
 ## Monday 13th
 
@@ -75,7 +75,22 @@
 
 ### book-export verb (PV)
 
-- Merged [feat: add book-export verb #473][473] — new CLI verb emitting a treasury book-export overlay (closes #472)
+- Merged [feat: add book-export verb #473][473] — new CLI verb rendering the treasury journal metadata as a cardano-swiss-knife-importable overlay book — scope owners, treasury addresses, and script hashes in Turtle (closes #472)
+
+## Saturday 18th
+
+### Published treasury book + inspector links (PV)
+
+- Merged [feat: publish canonical treasury books #476][476] — publish the deterministically generated canonical treasury book as a repo asset at a stable GitHub Pages URL, with a fail-closed CI drift check regenerating it from the vendored journal (closes #474)
+- Merged [feat: link books and inspector for co-signers #477][477] — point co-signers at the Cardano Swiss Knife inspector and the published book from report-render, witness, coordinate, book-export, and the web UI, via a single source-of-truth URL module (closes #475)
+
+> **Week of Jul 20th** — Production re-rate recovery. A single fix restores mainnet re-rate transactions: pending-order discovery now queries the deployed SundaeSwap mainnet order address, and the cancelled order's value is preserved while the re-rate transaction is rebuilt. A live mainnet build against the synced node and the CoinGecko rate produces a structurally valid unsigned transaction, verified without signing or submitting.
+
+## Monday 20th
+
+### Mainnet re-rate fix (PV)
+
+- Merged [fix(rerate): restore mainnet re-rate transactions #479][479] — query the deployed SundaeSwap mainnet order address when discovering pending orders and preserve the cancelled order value while rebuilding the re-rate transaction
 
 [431]: https://github.com/lambdasistemi/amaru-treasury-tx/pull/431
 [432]: https://github.com/lambdasistemi/amaru-treasury-tx/pull/432
@@ -100,6 +115,9 @@
 [469]: https://github.com/lambdasistemi/amaru-treasury-tx/pull/469
 [470]: https://github.com/lambdasistemi/amaru-treasury-tx/pull/470
 [473]: https://github.com/lambdasistemi/amaru-treasury-tx/pull/473
+[476]: https://github.com/lambdasistemi/amaru-treasury-tx/pull/476
+[477]: https://github.com/lambdasistemi/amaru-treasury-tx/pull/477
+[479]: https://github.com/lambdasistemi/amaru-treasury-tx/pull/479
 [i440]: https://github.com/lambdasistemi/amaru-treasury-tx/issues/440
 [i449]: https://github.com/lambdasistemi/amaru-treasury-tx/issues/449
 [i451]: https://github.com/lambdasistemi/amaru-treasury-tx/issues/451
