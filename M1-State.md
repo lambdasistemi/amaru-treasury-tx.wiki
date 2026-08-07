@@ -6,7 +6,7 @@ Legend: ✅ done · 🟡 active/next · ⏳ queued · ⛔ blocked · ❓ unknown
 
 ```mermaid
 flowchart LR
-  R["✅ Research: liquidity and V2 reclaim semantics"] --> E1["🟡 Epic A: deployed-boundary proof"]
+  R["✅ Research: liquidity and V2 reclaim semantics"] --> E1["🟡 Epic A: unchanged-contract certification"]
   R --> E2["⏳ Epic B: venue abstraction and WingRiders adapter"]
   E1 --> C["❓ Operator decision: reclaim-key identity and pilot cap"]
   E2 --> C
@@ -20,6 +20,10 @@ Order only; no schedule is implied.
 ## Current finding
 
 USDM liquidity is concentrated on WingRiders, but WingRiders V2 reclaim checks exactly one pubkey owner. That owner can reclaim at any time and may redirect the value. A script/native multisig owner is rejected by the deployed validator. Therefore this milestone does not claim on-chain equivalence to Sundae's Amaru two-of-four cancellation policy; it bounds and exposes the operational exception.
+
+## Active stop condition
+
+The current run is research/certification only. It ends when Epic A produces an independently accepted `CERTIFICATION-PASS` or `CERTIFICATION-FAILED` on operating against the deployed WingRiders V2 contracts unchanged. No implementation ticket may be dispatched, and no transaction may be signed, submitted, cancelled, or otherwise move value in this run.
 
 ## Priority
 
