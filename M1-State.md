@@ -25,6 +25,10 @@ USDM liquidity is concentrated on WingRiders, but WingRiders V2 reclaim checks e
 
 The current run is research/certification only. It ends when Epic A produces an independently accepted `CERTIFICATION-PASS` or `CERTIFICATION-FAILED` on operating against the deployed WingRiders V2 contracts unchanged. No implementation ticket may be dispatched, and no transaction may be signed, submitted, cancelled, or otherwise move value in this run.
 
+A PASS is deliberately narrower than production readiness: it certifies deployed-contract compatibility and the absence of a required Aiken/validator/fork/redeployment change. Live WingRiders agent acceptance remains unproven until a separately authorized bounded pilot.
+
+The eight live Sundae outputs currently contain `209,450.323770 ADA`: `209,424.083770 ADA` is the encoded swap offer and `26.240000 ADA` is eight times the configured `3.28 ADA` per-order overhead.
+
 ## Priority
 
 1. Prove the exact deployed contract boundary and treasury settlement datum.
@@ -37,5 +41,6 @@ The current run is research/certification only. It ends when Epic A produces an 
 
 - ❓ Reclaim owner identity and permitted per-order/aggregate cap require operator approval.
 - ❓ WingRiders compensation datum must be proven spendable by the Amaru treasury validator with a negative control.
+- ❓ The live WingRiders off-chain agent may decline an otherwise valid request; only a separately authorized pilot can close this operational gap.
 - ⛔ Mainnet submission and migration remain blocked until the released artifact passes the live-boundary pilot and the operator says go.
 - ⛔ Any design requiring a WingRiders smart-contract change is permanently out of scope.
