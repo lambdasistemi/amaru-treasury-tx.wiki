@@ -24,7 +24,7 @@
 
 - Opened [fix(api): source tip from indexer readiness #495][495] — make the embedded readiness snapshot the tip source for `/v1/tip` and inspector reports instead of the live-provider LocalStateQuery call that was recurring #481's hang; map `NowTipTimeout` to the same 503 diagnostic (closes #494)
 
-> **Week of Aug 24th** — Routine treasury upkeep gives way to new feature work. Thursday archives the August Cyber Castellum disbursement — an expired unsigned build plus the signed mainnet submission — and Friday opens the first slice of an atomic OTC swap disburse action: one treasury spend that pays ADA out and receives a stablecoin in under a single `Disburse` redeemer, with the sign of the asset leg doing the accounting. Saturday follows with a docs fix correcting a dead mainnet node socket path that broke a live operator session; both open PRs this week sit behind an unrelated CI redness on `main` tracked separately.
+> **Week of Aug 24th** — Routine treasury upkeep gives way to new feature work, then the week closes by clearing the backlog. Thursday archives the August Cyber Castellum disbursement, and Friday opens the first slice of an atomic OTC swap disburse action: one treasury spend that pays ADA out and receives a stablecoin in under a single `Disburse` redeemer. Saturday lands the indexer-backed tip fix that had waited since mid-month, corrects the dead mainnet socket path in the docs, and repairs the CI redness on `main` that had been holding both PRs back.
 
 ## Thursday 27th
 
@@ -40,9 +40,9 @@
 
 ## Saturday 29th
 
-### Mainnet socket path fix (PV)
+### Tip fix lands, CI repaired, docs corrected (PV)
 
-- Opened [docs: correct the mainnet node socket path #501][501] — the documented mainnet socket was a dead file left since Aug 19; point at the live `cardano-node-mainnet` container's mount source instead, which survives restarts; blocked on the unrelated CI redness in #502
+The tip endpoints now read indexer readiness instead of calling the live node provider directly, so the 10s timeout that kept firing in production no longer applies; [#495][495] merged after the CI on `main` was repaired. That redness had two causes: a deterministic devnet coordinator swap failure and a flaky linux artifact smoke test, the latter fixed by avoiding permission-restoration failures during store copy and RPM extraction ([#503][503]). The mainnet socket path in the docs was corrected to point at the live container mount rather than a dead file ([#501][501]), and the `disburse` docs gained the `--event`, `--label` and `--treasury-txin` options. The OTC swap PR ([#500][500]) stays open.
 
 [482]: https://github.com/lambdasistemi/amaru-treasury-tx/pull/482
 [483]: https://github.com/lambdasistemi/amaru-treasury-tx/pull/483
@@ -51,3 +51,4 @@
 [498]: https://github.com/lambdasistemi/amaru-treasury-tx/pull/498
 [500]: https://github.com/lambdasistemi/amaru-treasury-tx/pull/500
 [501]: https://github.com/lambdasistemi/amaru-treasury-tx/pull/501
+[503]: https://github.com/lambdasistemi/amaru-treasury-tx/pull/503
